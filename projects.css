@@ -162,6 +162,33 @@
   box-shadow: 2px 2px 0 var(--ink);
 }
 
+/* Fallback when gsap has not loaded: cards become a swipeable row */
+html:not(.carousel-ready) .nfs-carousel-container {
+  height: auto;
+  perspective: none;
+}
+
+html:not(.carousel-ready) .cards-track {
+  width: 100%;
+  height: auto;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px 4px 16px;
+}
+
+html:not(.carousel-ready) .project-card {
+  position: relative;
+  flex: 0 0 280px;
+  height: 400px;
+  scroll-snap-align: center;
+}
+
+html:not(.carousel-ready) .arcade-nav {
+  display: none;
+}
+
 /* Narrow screens: smaller stage so the cards fit the phone width */
 @media (max-width: 480px) {
   .nfs-carousel-container {
@@ -176,6 +203,12 @@
 
   .project-card h2 {
     font-size: 1.7rem;
+  }
+
+  .arcade-nav {
+    width: 44px;
+    height: 44px;
+    font-size: 1.4rem;
   }
 
   .prev-btn {

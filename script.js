@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 2. Logo Rotation Animation
   const logo = document.querySelector(".logo-img-cls");
-  if (logo && !reduceMotion) {
+  if (logo && !reduceMotion && window.gsap) {
     gsap.set(".logo-img-cls", { transformPerspective: 1000 });
     gsap.to(".logo-img-cls", {
       rotationY: 360,
@@ -33,8 +33,33 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalContent = document.querySelector(".modal-content");
   const arcadeBtns = document.querySelectorAll(".arcade-play-btn");
 
-  // Safeguard: Ensure modal elements exist on page
-  if (modal && launchBtn) {
+  // Without gsap the menu still opens and closes, just without the animation
+  if (modal && launchBtn && !window.gsap) {
+    const hideMenu = () => {
+      modal.style.display = "none";
+    };
+
+    launchBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      modal.style.display = "flex";
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", hideMenu);
+    }
+
+    window.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        hideMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        hideMenu();
+      }
+    });
+  } else if (modal && launchBtn) {
     const openModalTl = gsap.timeline({ paused: true });
 
     openModalTl

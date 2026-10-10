@@ -1,4 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
+  // Without gsap the stages are still shown, just without the entrance
+  if (typeof gsap === "undefined") return;
+
   // Staggered Arcade Stage Entrance
   gsap.from(".stage-card", {
     y: 40,

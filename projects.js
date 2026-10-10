@@ -1,4 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
+	// Without gsap the cards stay in a plain scrollable row (see projects.css)
+	if (typeof gsap === "undefined") return;
+	document.documentElement.classList.add("carousel-ready");
+
 	const cards = Array.from(document.querySelectorAll(".project-card"));
 	const prevBtn = document.getElementById("prevBtn");
 	const nextBtn = document.getElementById("nextBtn");
