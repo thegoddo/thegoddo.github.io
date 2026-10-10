@@ -87,6 +87,41 @@ body {
   padding: 24px;
 }
 
+/* Empty screenshot slot, replaced by a real <img> once the file exists */
+.screenshot-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  border: 3px dashed var(--ink);
+  background: var(--caption);
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* "< MAIN MENU" back link, shared by every sub-page */
+.back-btn {
+  width: fit-content;
+  padding: 6px 12px;
+  font-family: var(--font-hud);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--caption);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s ease;
+}
+
+.back-btn:hover {
+  transform: translate(-2px, -2px);
+  background: var(--spider-red);
+  color: var(--paper);
+}
+
 /* Visible focus for keyboard users */
 :focus-visible {
   outline: 3px solid var(--web-blue);

@@ -16,26 +16,6 @@
   gap: 16px;
 }
 
-.back-btn {
-  width: fit-content;
-  padding: 6px 12px;
-  font-family: var(--font-hud);
-  font-size: 0.8rem;
-  letter-spacing: 1px;
-  color: var(--ink);
-  text-decoration: none;
-  background: var(--caption);
-  border: 3px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  transition: transform 0.12s ease;
-}
-
-.back-btn:hover {
-  transform: translate(-2px, -2px);
-  background: var(--spider-red);
-  color: var(--paper);
-}
-
 .stages-container {
   display: flex;
   flex-direction: column;

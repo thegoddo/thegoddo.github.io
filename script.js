@@ -91,5 +91,12 @@ document.addEventListener("DOMContentLoaded", () => {
         closeModal();
       }
     });
+
+    // Escape closes the menu, as keyboard users expect
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.style.display === "flex") {
+        closeModal();
+      }
+    });
   }
 });
