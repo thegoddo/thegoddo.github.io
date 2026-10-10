@@ -56,7 +56,7 @@
 /* Status tag, styled like a caption box */
 .stage-status {
   font-family: var(--font-hud);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   letter-spacing: 1px;
   padding: 5px 9px;
   border: 3px solid var(--ink);
@@ -92,8 +92,8 @@
 
 .stage-date {
   margin: 0 0 16px;
-  font-family: var(--font-hud);
-  font-size: 0.65rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
   letter-spacing: 1px;
   color: var(--ink);
 }
@@ -102,7 +102,7 @@
   margin: 0 0 20px;
   padding-left: 20px;
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--ink);
 }
@@ -120,11 +120,21 @@
 
 .tech-pills span {
   font-family: var(--font-hud);
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 1px;
   color: var(--paper);
   background: var(--ink);
   padding: 5px 10px;
+}
+
+/* Section heading between stage groups */
+.section-label {
+  margin: 12px 0 -8px;
+  font-family: var(--font-display);
+  font-weight: normal;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  color: var(--ink);
 }
 
 @media (max-width: 480px) {

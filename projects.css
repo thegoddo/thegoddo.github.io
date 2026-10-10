@@ -61,7 +61,7 @@
   align-self: flex-start;
   padding: 4px 10px;
   font-family: var(--font-hud);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 1px;
   background: var(--caption);
   border: 3px solid var(--ink);
@@ -82,13 +82,13 @@
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.45;
 }
 
 .tech-stack {
   font-family: var(--font-hud);
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   line-height: 1.6;
   color: var(--ink);
   background: var(--paper);

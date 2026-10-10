@@ -73,7 +73,7 @@ body {
 /* HUD label: the pixel face, used for system text */
 .hud-label {
   font-family: var(--font-hud);
-  font-size: 0.75rem;
+  font-size: 1rem;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -96,7 +96,7 @@ body {
   border: 3px dashed var(--ink);
   background: var(--caption);
   font-family: var(--font-hud);
-  font-size: 0.7rem;
+  font-size: 1rem;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
@@ -106,7 +106,7 @@ body {
   width: fit-content;
   padding: 6px 12px;
   font-family: var(--font-hud);
-  font-size: 0.8rem;
+  font-size: 1rem;
   letter-spacing: 1px;
   color: var(--ink);
   text-decoration: none;
