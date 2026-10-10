@@ -26,7 +26,7 @@ body {
   position: absolute;
   top: -48px;
   left: 50%;
-  width: min(640px, 150vw);
+  width: min(640px, calc(100% + 32px));
   height: 440px;
   transform: translateX(-50%);
   background: radial-gradient(
@@ -43,7 +43,7 @@ body {
 .wrapper::after {
   content: "";
   position: absolute;
-  top: 6px;
+  top: 50px;
   left: 50%;
   width: 170px;
   height: 64px;
@@ -67,21 +67,26 @@ body {
   z-index: 1;
 }
 
-/* Title and back link span the full width */
+/* Title, nav, and caption span the full width */
 .wrapper > .comic-title,
-.wrapper > .back-btn {
+.wrapper > .sub-nav,
+.wrapper > .signal-caption {
   grid-column: 1 / -1;
-}
-
-.wrapper > .back-btn {
-  justify-self: start;
 }
 
 /* Title sits below the bat emblem, inside the beam */
 .wrapper .comic-title {
   justify-self: center;
-  margin: 68px 0 28px;
+  margin: 76px 0 12px;
   text-align: center;
+}
+
+/* Caption sits between the title and the link grid */
+.wrapper .signal-caption {
+  justify-self: center;
+  margin: 0 0 28px;
+  text-align: center;
+  font-size: 1rem;
 }
 
 /* One link per panel */
@@ -116,10 +121,18 @@ body {
   text-decoration: none;
 }
 
-.box img {
+.box .icon {
+  display: block;
   width: 44px;
   height: 44px;
-  object-fit: contain;
+}
+
+.box .mail-address {
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: normal;
+  word-break: break-all;
+  color: var(--ink);
 }
 
 /* Small screens: one panel per row, and the emblem clears the back link
@@ -130,12 +143,12 @@ body {
   }
 
   .wrapper::after {
-    top: 56px;
+    top: 100px;
     width: 140px;
     height: 54px;
   }
 
   .wrapper .comic-title {
-    margin-top: 118px;
+    margin-top: 76px;
   }
 }

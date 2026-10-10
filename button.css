@@ -69,6 +69,7 @@
   color: var(--paper);
   border: var(--panel-border);
   box-shadow: var(--ink-shadow);
+  text-decoration: none;
   transition:
     transform 0.12s ease,
     box-shadow 0.12s ease;
@@ -100,8 +101,4 @@
 .arcade-play-btn:active {
   transform: translate(4px, 4px);
   box-shadow: 0 0 0 var(--ink);
-}
-
-.arcade-play-btn {
-  text-decoration: none;
 }

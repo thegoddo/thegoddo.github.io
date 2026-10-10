@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Side quests from Biswajit Shaw — a geospatial pathfinding visualizer, a Lox interpreter in Java, a browser-based code editor, and a real-time chat app."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thegoddo.me/projects.html" />
+    <meta property="og:title" content="Sidequests | Biswajit Shaw's Projects" />
+    <meta
+      property="og:description"
+      content="A geospatial pathfinding visualizer, a Java Lox interpreter, a browser IDE with a RAG assistant, and a real-time chat app — Biswajit Shaw's side projects."
+    />
+    <meta property="og:image" content="https://thegoddo.me/assets/spidey_logo.png" />
     <title>Sidequests | Projects</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,8 +29,13 @@
   </head>
   <body>
     <div class="projects-wrapper">
-      <a href="index.html" class="back-btn">&lt; MAIN MENU</a>
-      <h1 class="comic-title" data-text="SELECT PROJECT">SELECT PROJECT</h1>
+      <nav class="sub-nav" aria-label="Section navigation">
+        <a href="index.html" class="back-btn">&lt; MAIN MENU</a>
+        <a href="experience.html" class="nav-link">MISSIONS</a>
+        <a href="projects.html" class="nav-link current" aria-current="page">SIDEQUESTS</a>
+        <a href="contact.html" class="nav-link">BAT SIGNAL</a>
+      </nav>
+      <h1 class="comic-title">SELECT PROJECT</h1>
 
       <div class="nfs-carousel-container">
         <!-- Left Arrow Button -->
@@ -106,7 +123,7 @@
               </p>
               <div class="tech-stack">MERN • Socket.io • Redis • Docker</div>
               <a
-                href="https://github.com/thegoddo/code_editor_online"
+                href="https://github.com/thegoddo/backend"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="cta-btn"

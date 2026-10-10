@@ -122,6 +122,41 @@ body {
   color: var(--paper);
 }
 
+/* Cross-page nav row: main menu + the other sub-pages, shared by every sub-page */
+.sub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-link {
+  width: fit-content;
+  padding: 6px 12px;
+  font-family: var(--font-hud);
+  font-size: 1rem;
+  letter-spacing: 1px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s ease;
+}
+
+.nav-link:hover {
+  transform: translate(-2px, -2px);
+  background: var(--spider-red);
+  color: var(--paper);
+}
+
+.nav-link.current {
+  background: var(--spider-red);
+  color: var(--paper);
+  cursor: default;
+  pointer-events: none;
+}
+
 /* Visible focus for keyboard users */
 :focus-visible {
   outline: 3px solid var(--web-blue);
