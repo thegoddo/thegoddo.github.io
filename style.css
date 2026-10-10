@@ -1,195 +1,104 @@
-/* Full-page locked viewport */
+/* Shared comic theme: tokens, fonts, halftone paper, ink panels */
 
 @font-face {
-	font-family: "SpiderManRetro";
-	src: url("fonts/04B_03__.TTF") format("truetype");
-	font-weight: normal;
-	font-style: normal;
+  font-family: "SpiderManRetro";
+  src: url("fonts/04B_03__.TTF") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --ink: #0b0b0b;
+  --paper: #ffffff;
+  --spider-red: #e62429;
+  --deep-red: #890504;
+  --web-blue: #1d3a8a;
+  --caption: #ffed4a;
+  --radioactive: #39ff14;
+  --ink-shadow: 6px 6px 0 var(--ink);
+  --panel-border: 4px solid var(--ink);
+  --font-hud: "SpiderManRetro", monospace;
+  --font-display: "Bangers", "Impact", sans-serif;
+  --font-body: Arial, Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
-	font-family: "SpiderManRetro", monospace;
-	margin: 0;
-	padding: 0;
-	width: 100vw;
-	height: 100vh;
-	/* background-color: #080a0f; */
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	overflow: hidden;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* Ben-Day halftone dots */
+  background-image: radial-gradient(rgba(11, 11, 11, 0.12) 22%, transparent 24%);
+  background-size: 8px 8px;
+  font-family: var(--font-hud);
 }
 
-.outerbox {
-	width: 96%;
-	height: 95vh;
-	border: 3px solid black; /* Radioactive Green */
-	border-radius: 20px;
-	box-shadow: 0 0 20px rgba(38, 35, 35, 0.3);
-	position: relative;
-	overflow: hidden;
-	display: flex;
-	flex-direction: column;
+/* Display title: Bangers in ink with a hard red offset, like a comic masthead */
+.comic-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: normal;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 0.95;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--paper);
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow:
+    4px 4px 0 var(--spider-red),
+    8px 8px 0 var(--ink);
 }
 
-.info-container {
-	width: 100%;
-	height: 100%;
-	display: grid;
-	grid-template-columns: 1fr 1fr 1fr 1fr;
-	grid-template-rows: 1fr 1fr 1fr;
-	gap: 0px;
-	grid-template-areas:
-		"status status status status"
-		"logo info info info"
-		"stack stack stack stack";
+/* Caption box: yellow narration box, the way comics label a scene */
+.caption {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  background: var(--caption);
+  border: var(--panel-border);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-.logo-img-cls {
-	padding: 5px;
-	grid-area: logo;
-	max-width: 100%;
-	max-height: 100%;
-	object-fit: contain;
-	justify-self: center;
-	align-self: center;
+/* HUD label: the pixel face, used for system text */
+.hud-label {
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-.info-sec {
-	grid-area: info;
-	max-width: 100%;
-	max-height: 100%;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	padding: 1rem;
+/* Comic panel: square, ink-outlined, offset shadow */
+.panel {
+  position: relative;
+  background: var(--paper);
+  border: var(--panel-border);
+  box-shadow: var(--ink-shadow);
+  padding: 24px;
 }
 
-.status-bar {
-	grid-area: status;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
+/* Visible focus for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--web-blue);
+  outline-offset: 3px;
 }
 
-.stack-sec {
-	grid-area: stack;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-}
-
-.retro-arcade-text {
-	position: relative;
-	font-family: "SpiderManRetro", "Press Start 2P", monospace;
-	font-size: 2.5rem;
-	font-weight: 900;
-	text-transform: uppercase;
-
-	/* Top layer: Pure Gradient */
-	background: linear-gradient(180deg, #ffed4a 0%, #ff5e00 50%, #d92600 100%);
-	-webkit-background-clip: text;
-	background-clip: text;
-	-webkit-text-fill-color: transparent;
-	display: inline-block;
-}
-
-/* Bottom layer: White Stroke + Black Drop Shadow */
-.retro-arcade-text::before {
-	content: attr(data-text);
-	position: absolute;
-	left: 0;
-	top: 0;
-	z-index: -1;
-	-webkit-text-stroke: 6px #ffffff;
-	-webkit-text-fill-color: #ffffff;
-	filter: drop-shadow(4px 4px 0px #000000);
-}
-
-.btns {
-	position: relative;
-	width: 240px;
-	height: 80px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	cursor: pointer;
-	background: rgba(0, 0, 0, 0.1);
-	font-size: 2em;
-	text-transform: uppercase;
-	text-decoration: none;
-	color: #73f0ff;
-	letter-spacing: 0.1em;
-	transition: 0.5s;
-	transition-delay: 0.5s;
-}
-
-.btns:hover {
-	filter: drop-shadow(0 0 10px #7ef0ff) drop-shadow(0 0 30px #7ef0ff);
-	color: #363a3b;
-}
-
-.btns span {
-	position: absolute;
-	left: 0;
-	width: 100%;
-	height: 2px;
-	background: #7ef0ff;
-	z-index: -1;
-	transform: scaleX(0);
-	transform-origin: right;
-	transition: transform 0.25s ease-in-out;
-}
-
-.btns:hover span {
-	transform: scaleX(1);
-	transform-origin: left;
-}
-
-/* The Modal (background) */
-.modal {
-	display: none; /* Hidden by default */
-	position: fixed; /* Stay in place */
-	z-index: 1; /* Sit on top */
-	left: 0;
-	top: 0;
-	width: 100%; /* Full width */
-	height: 100%; /* Full height */
-	overflow: auto; /* Enable scroll if needed */
-	background-color: rgb(0, 0, 0, 0.7); /* Fallback color */
-	/*background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
-	backdrop-filter: blur(4px);
-
-	justify-content: center;
-	align-items: center;
-}
-
-/* Modal Content/Box */
-.modal-content {
-	position: relative;
-	width: 80%;
-	max-width: 600px;
-	padding: 2rem;
-}
-
-
-.close {
-	color: #aaa;
-	float: right;
-	font-size: 28px;
-	font-weight: bold;
-}
-
-.close:hover,
-.close:focus {
-	color: black;
-	text-decoration: none;
-	cursor: pointer;
-}
-
-.arcade-play-btn a {
-	text-decoration: none;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,79 +1,75 @@
-@font-face {
-  font-family: "SpiderManRetro";
-  src: url("fonts/04B_03__.TTF") format("truetype");
-}
+/* Contact: link panels stacked like a comic page */
 
-/* 1. Center everything on the viewport */
 body {
-  margin: 0;
-  padding: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: #ffffff;
-  background-image: url("./assets/spider_2.svg");
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
+  background-image:
+    radial-gradient(rgba(11, 11, 11, 0.12) 22%, transparent 24%),
+    url("./assets/spider_2.svg");
+  background-size:
+    8px 8px,
+    cover;
+  background-position:
+    0 0,
+    center;
+  background-repeat: repeat, no-repeat;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: "SpiderManRetro", monospace;
-  overflow: hidden;
+  min-height: 100vh;
+  padding: 40px 0;
+  box-sizing: border-box;
 }
 
-/* 2. Container setup with spacing */
 .wrapper {
   width: 90%;
   max-width: 500px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 16px; /* Spacing between cards */
+  align-items: stretch;
+  gap: 18px;
 }
 
-/* 3. Styled arcade cards */
+.wrapper .comic-title {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* One link per panel */
 .box {
-  width: 100%;
-  height: 70px;
-  background: #ffffff;
-  border: 3px solid #21262d;
-  border-radius: 8px;
-  box-shadow: 4px 4px 0px #000000;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  background: var(--paper);
+  border: var(--panel-border);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease,
+    background-color 0.12s ease;
 }
 
-/* Hover effect */
 .box:hover {
-  transform: translateY(-3px);
-  background: #EE3434;
-  border-color: #890504; /* Dark Red border */
-  box-shadow: 6px 6px 0px #000000;
+  background: var(--spider-red);
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
 }
 
-/* 4. Align link content horizontally & center vertically */
 .box a {
   display: flex;
   align-items: center;
   gap: 16px;
-  width: 100%;
-  height: 100%;
+  height: 70px;
   padding: 0 20px;
-  box-sizing: border-box;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  color: var(--ink);
   text-decoration: none;
-  color: #000000;
-  font-size: 1.2rem;
-  letter-spacing: 1px;
-  transition: color 0.2s ease;
 }
 
-/* Text and Icon color flip on hover */
 .box:hover a {
-  color: #ffffff;
+  color: var(--paper);
 }
 
 .box img {
   object-fit: contain;
-  transition: filter 0.2s ease;
+  transition: filter 0.12s ease;
 }
 
 .box:hover img {

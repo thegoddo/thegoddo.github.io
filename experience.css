@@ -1,158 +1,137 @@
-@font-face {
-  font-family: "SpiderManRetro";
-  src: url("fonts/04B_03__.TTF") format("truetype");
-}
-
-body {
-  margin: 0;
-  padding: 0;
-  width: 100vw;
-  min-height: 100vh;
-  background-color: #ffffff;
-  color: #000000;
-  font-family: "SpiderManRetro", monospace;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 40px 20px;
-  box-sizing: border-box;
-  overflow-x: hidden;
-}
+/* Experience: each stage is a comic panel, the current one is marked in red */
 
 .exp-wrapper {
   width: 100%;
   max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 16px;
   display: flex;
   flex-direction: column;
   gap: 30px;
 }
 
-/* Header */
 .header-section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .back-btn {
-  color: #ff5e00;
-  text-decoration: none;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
   width: fit-content;
-  transition:
-    color 0.2s ease,
-    transform 0.2s ease;
+  padding: 6px 12px;
+  font-family: var(--font-hud);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--caption);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.12s ease;
 }
 
 .back-btn:hover {
-  color: #890504;
-  transform: translateX(-4px);
+  transform: translate(-2px, -2px);
+  background: var(--spider-red);
+  color: var(--paper);
 }
 
-.arcade-title {
-  font-size: 1.8rem;
-  color: #39ff14;
-  margin: 0;
-  text-shadow: 3px 3px 0px #000000;
-}
-
-/* Stages Container */
 .stages-container {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 28px;
 }
 
-/* Stage Card */
+/* Stage card: a comic panel */
 .stage-card {
-  background: #ffffff;
-  color: black;
-  border: 3px solid #30363d;
-  border-radius: 8px;
   padding: 24px;
-  box-shadow: 5px 5px 0px #ee3434;
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
+  background: var(--paper);
+  color: var(--ink);
+  border: var(--panel-border);
+  box-shadow: 6px 6px 0 var(--ink);
 }
 
 .stage-card.active-stage {
-  border-color: black;
+  box-shadow: 10px 10px 0 var(--spider-red);
 }
 
-.stage-card:hover {
-  border-color: #890504;
-  box-shadow: 7px 7px 0px #ee3434;
-}
-
-/* Stage Header Bar */
 .stage-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 2px dashed #30363d;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 3px solid var(--ink);
   padding-bottom: 10px;
   margin-bottom: 16px;
 }
 
 .stage-num {
-  color: #ffed4a;
-  font-size: 0.9rem;
-  letter-spacing: 1px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  color: var(--spider-red);
 }
 
+/* Status tag, styled like a caption box */
 .stage-status {
-  font-size: 0.75rem;
-  padding: 4px 8px;
-  border-radius: 4px;
-  border: 1px solid transparent;
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  padding: 5px 9px;
+  border: 3px solid var(--ink);
 }
 
 .stage-status.live {
-  color: #39ff14;
-  border-color: #39ff14;
-  background: rgba(57, 255, 20, 0.1);
+  background: var(--ink);
+  color: var(--radioactive);
 }
 
 .stage-status.cleared {
-  color: #000000;
-  border-color: #8b949e;
+  background: var(--caption);
+  color: var(--ink);
 }
 
-/* Body Content */
 .role-title {
-  font-size: 1.3rem;
-  color: #000000;
-  margin: 0 0 4px 0;
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-weight: normal;
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: var(--ink);
 }
 
 .company-name {
-  font-size: 1rem;
-  color: #ff5e00;
-  margin: 0 0 8px 0;
+  margin: 0 0 8px;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: var(--web-blue);
 }
 
 .stage-date {
-  font-size: 0.75rem;
-  color: #424549;
-  margin: 0 0 16px 0;
+  margin: 0 0 16px;
+  font-family: var(--font-hud);
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  color: var(--ink);
 }
 
 .exp-points {
-  margin: 0 0 20px 0;
+  margin: 0 0 20px;
   padding-left: 20px;
-  font-family: sans-serif;
-  font-size: 0.9rem;
-  color: #161717;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   line-height: 1.6;
+  color: var(--ink);
 }
 
 .exp-points li {
   margin-bottom: 8px;
 }
 
-/* Tech Stack Pills */
+/* Tech pills: small ink stickers */
 .tech-pills {
   display: flex;
   flex-wrap: wrap;
@@ -160,10 +139,16 @@ body {
 }
 
 .tech-pills span {
-  font-size: 0.7rem;
-  color: #39ff14;
-  background: #0d1117;
-  border: 1px solid #30363d;
-  padding: 4px 10px;
-  border-radius: 4px;
+  font-family: var(--font-hud);
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 5px 10px;
+}
+
+@media (max-width: 480px) {
+  .role-title {
+    font-size: 1.9rem;
+  }
 }

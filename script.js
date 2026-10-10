@@ -1,7 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. Logo Rotation Animation
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  // 1. Page-load moment: panels slam in one after another, like a comic page
+  if (window.anime && !reduceMotion) {
+    anime({
+      targets: ".comic-page .panel",
+      scale: [1.25, 1],
+      duration: 550,
+      delay: anime.stagger(140, { start: 80 }),
+      easing: "easeOutExpo",
+    });
+  }
+
+  // 2. Logo Rotation Animation
   const logo = document.querySelector(".logo-img-cls");
-  if (logo) {
+  if (logo && !reduceMotion) {
     gsap.set(".logo-img-cls", { transformPerspective: 1000 });
     gsap.to(".logo-img-cls", {
       rotationY: 360,
@@ -11,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Modal Elements
+  // 3. Modal Elements
   const modal = document.getElementById("myModal");
   const launchBtn = document.getElementById("launch-btn");
   const closeBtn = document.querySelector(".close");
