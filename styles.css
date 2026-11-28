@@ -8,11 +8,13 @@
   --pad: #4C7A47;
   --pad-ink: #F1F6EA;
   --koi: #9C0400;      /* the one accent, same lacquer red */
-  --koi-ink: #9C0400;  /* 8.6:1 on white */
-  --paper: #FFFFFF;
-  --ink: #202020;
-  --ink-soft: #6B6767;
-  --hairline: rgba(32, 32, 32, .1);
+  --hairline: rgba(241, 246, 234, .2);
+  /* Inside the open lily pad (panel). Cream on leaf: 6.5:1, soft text 4.7:1, accent 5:1 */
+  --leaf: #36650E;
+  --leaf-rim: #4A8314;
+  --leaf-ink: #F1F6EA;
+  --leaf-soft: #C5DDA8;
+  --leaf-accent: #C9E59E;
 
   --serif: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif;
   --sans: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
@@ -37,7 +39,7 @@ body {
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--mist); outline-offset: 4px; border-radius: 4px; }
-.panel :focus-visible { outline-color: var(--ink); }
+.panel :focus-visible { outline-color: var(--leaf-ink); }
 
 /* The signature: a tancho crown, marking whatever is on or open */
 .dot::before,
@@ -176,32 +178,50 @@ a { color: inherit; }
   transition: opacity 400ms var(--ease);
 }
 .scrim.is-open { opacity: 1; }
+/* The panel is the lily pad you tapped, opened up: leaf green, a lighter rim,
+   and a leaf edge with the same slits as the pads (the pond shows through them).
+   The edge polygons are built in app.js from --edge (curve depth) and --notch (slit depth). */
 .panel {
+  --edge: 40px;
+  --notch: 52px;
+  --rim: 9px;
   position: fixed;
   top: 0;
   right: 0;
   height: 100%;
-  width: min(600px, 100%);
-  background: var(--paper);
-  color: var(--ink);
-  transform: translateX(102%);
+  width: min(640px, 100%);
+  background: var(--leaf-rim);
+  color: var(--leaf-ink);
+  clip-path: var(--leaf-edge);
+  transform: translateX(104%);
   transition: transform var(--slow) var(--ease);
+  overflow: hidden;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--leaf);
+  clip-path: var(--leaf-edge-inner);
+}
+.panel.is-open { transform: translateX(0); }
+.panel-inner {
+  position: relative;
+  height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
-}
-.panel.is-open { transform: translateX(0); box-shadow: -24px 0 48px rgba(var(--shade), .3); }
-.panel-inner {
-  padding: calc(clamp(24px, 5vw, 56px) + env(safe-area-inset-top)) clamp(20px, 5vw, 56px) 64px;
+  padding: calc(clamp(24px, 5vw, 56px) + env(safe-area-inset-top)) clamp(20px, 5vw, 56px) 64px
+    calc(var(--edge) + clamp(32px, 5vw, 56px));
 }
 .close {
   min-height: 44px;
   padding: 0 16px;
-  margin-left: -16px;
   border-radius: 10px;
-  color: var(--ink-soft);
-  transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+  border: 1px solid rgba(241, 246, 234, .16);
+  background: rgba(var(--shade), .22);
+  transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease);
 }
-.close:hover { color: var(--ink); background: #E9E6E6; }
+.close:hover { border-color: rgba(241, 246, 234, .3); background-color: rgba(var(--shade), .36); }
 .panel-title {
   margin: 32px 0;
   font-family: var(--serif);
@@ -235,9 +255,9 @@ a { color: inherit; }
   line-height: 1.2;
   transition: color var(--fast) var(--ease);
 }
-.work-year { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-.work-meta { grid-column: 1 / -1; color: var(--ink-soft); }
-.work-row:hover .work-title { color: var(--koi-ink); }
+.work-year { color: var(--leaf-soft); font-variant-numeric: tabular-nums; }
+.work-meta { grid-column: 1 / -1; color: var(--leaf-soft); }
+.work-row:hover .work-title { color: var(--leaf-accent); }
 .work-detail { padding: 0 0 24px; }
 .work-detail[hidden] { display: none; }
 .work-detail a, .contact-links a {
@@ -245,12 +265,12 @@ a { color: inherit; }
   margin-top: 16px;
   font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: var(--koi);
+  text-decoration-color: var(--leaf-accent);
   text-decoration-thickness: 2px;
   text-underline-offset: .3em;
   transition: color var(--fast) var(--ease);
 }
-.work-detail a:hover, .contact-links a:hover { color: var(--koi-ink); }
+.work-detail a:hover, .contact-links a:hover { color: var(--leaf-accent); }
 
 /* About */
 .facts {
@@ -261,7 +281,7 @@ a { color: inherit; }
   padding-top: 24px;
   border-top: 1px solid var(--hairline);
 }
-.facts dt { color: var(--ink-soft); }
+.facts dt { color: var(--leaf-soft); }
 
 /* Contact */
 .email {
@@ -269,16 +289,16 @@ a { color: inherit; }
   margin: 24px 0 32px;
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(1.6rem, 4.4vw, 2.4rem);
+  font-size: clamp(1.35rem, 3vw, 2rem);
   line-height: 1.15;
   word-break: break-word;
   text-decoration: underline;
-  text-decoration-color: var(--koi);
+  text-decoration-color: var(--leaf-accent);
   text-decoration-thickness: 2px;
   text-underline-offset: .2em;
   transition: color var(--fast) var(--ease);
 }
-.email:hover { color: var(--koi-ink); }
+.email:hover { color: var(--leaf-accent); }
 .contact-links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 32px; }
 
 /* ---------- Small screens ---------- */
@@ -299,3 +319,9 @@ a { color: inherit; }
 
 /* On the red pond the crown dot is cream; inside the paper panel it stays red */
 .sound[aria-pressed="true"]::before { background: var(--mist); }
+/* ...and inside the green leaf panel it is cream too */
+.work-row[aria-expanded="true"] .work-title::after { background: var(--leaf-ink); }
+
+@media (max-width: 720px) {
+  .panel { --edge: 12px; --notch: 26px; --rim: 5px; }
+}

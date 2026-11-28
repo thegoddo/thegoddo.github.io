@@ -181,6 +181,24 @@
   const panel = $("panel"), scrim = $("scrim"), body = $("panel-body");
   let returnFocus = null;
 
+  // The panel's left side is a leaf edge: a gentle outward curve with V slits cut in,
+  // like the pads. `inset` pulls the whole edge right, which leaves the lighter rim showing.
+  function leafEdge(inset) {
+    const curve = (y) => (1 - Math.sin(Math.PI * y)) ** 1.6; // 1 at the corners, 0 mid-height
+    const x = (y, extra = "0px") => `calc(var(--edge) * ${curve(y).toFixed(3)} + ${inset} + ${extra})`;
+    const slits = [0.22, 0.47, 0.71, 0.9], h = 0.006; // centres and half-heights, as fractions of height
+    const left = []; // [y, x]
+    for (let i = 0; i <= 50; i++) {
+      const y = i / 50;
+      if (!slits.some((s) => Math.abs(y - s) <= h + 0.005)) left.push([y, x(y)]);
+    }
+    slits.forEach((s) => left.push([s - h, x(s - h)], [s, x(s, "var(--notch)")], [s + h, x(s + h)]));
+    left.sort((a, b) => b[0] - a[0]); // bottom to top, continuing clockwise from the right side
+    return `polygon(100% 0, 100% 100%, ${left.map(([y, px]) => `${px} ${(y * 100).toFixed(2)}%`).join(", ")})`;
+  }
+  panel.style.setProperty("--leaf-edge", leafEdge("0px"));
+  panel.style.setProperty("--leaf-edge-inner", leafEdge("var(--rim)"));
+
   function renderWork() {
     const list = el("ul", { class: "works" });
     data.works.forEach((w, i) => {
@@ -231,7 +249,7 @@
     returnFocus = trigger;
     $("panel-title").textContent = section.title;
     body.replaceChildren(RENDER[section.id]());
-    panel.scrollTop = 0;
+    body.parentElement.scrollTop = 0;
     panel.inert = false;
     scrim.hidden = false;
     requestAnimationFrame(() => {
