@@ -14,8 +14,6 @@
   }
 
   // ---------- Identity ----------
-  const fullName = `${data.name.first} ${data.name.last}`;
-  document.title = fullName;
   $("name-first").textContent = data.name.first;
   $("name-last").textContent = data.name.last;
   $("role").textContent = data.role;
