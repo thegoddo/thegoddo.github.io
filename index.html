@@ -1,128 +1,46 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Biswajit Shaw's comic-book-themed portfolio — full-stack developer building with React, Next.js, Node.js, Docker, and AWS."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://thegoddo.me/" />
-    <meta property="og:title" content="Biswajit Shaw | Portfolio" />
-    <meta
-      property="og:description"
-      content="Comic-book-themed portfolio of Biswajit Shaw, a full-stack developer working with React, Next.js, Node.js, Docker, and AWS."
-    />
-    <meta property="og:image" content="https://thegoddo.me/assets/spidey_logo.png" />
-    <link rel="icon" type="image/png" href="assets/spidey_logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bangers&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="button.css" />
-    <link rel="stylesheet" href="index.css" />
-    <title>Biswajit Shaw | Home</title>
-  </head>
-  <body>
-    <main class="comic-page">
-      <!-- Panel 1: system status HUD -->
-      <section class="panel panel-status">
-        <p class="hud-label">
-          SYSTEM STATUS: <span class="status-online">ONLINE</span>
-        </p>
-      </section>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Biswajit Shaw</title>
+  <meta name="description" content="Biswajit Shaw, full-stack developer building with React, Next.js, Node.js, Docker and AWS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="pond" id="pond">
+    <header class="title">
+      <h1 class="name"><span id="name-first"></span> <span id="name-last"></span></h1>
+      <p class="role" id="role"></p>
+    </header>
 
-      <!-- Panel 2: logo, spins on its own -->
-      <section class="panel panel-logo">
-        <img
-          src="assets/spidey_logo.png"
-          alt="Spider-Man logo"
-          loading="lazy"
-          class="logo-img-cls"
-        />
-      </section>
+    <canvas class="layer layer-shadow" id="shadow-canvas" aria-hidden="true"></canvas>
+    <canvas class="layer" id="fish-canvas" aria-hidden="true"></canvas>
+    <canvas class="layer" id="surface-canvas" aria-hidden="true"></canvas>
 
-      <!-- Panel 3: the hero, name and bio -->
-      <section class="panel panel-hero">
-        <h1 class="comic-title">Biswajit Shaw</h1>
-        <p class="caption bio-text">
-          Bit by a radioactive spider, now survives on web development and
-          caffeine.
-        </p>
+    <nav class="pads" id="pads" aria-label="Sections"></nav>
 
-        <div class="wrapper">
-          <a href="#" class="cta" id="launch-btn">
-            <span>Let's GO!</span>
-            <svg
-              width="20px"
-              height="18px"
-              viewBox="0 0 66 43"
-              version="1.1"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <g
-                id="arrow"
-                stroke="none"
-                stroke-width="1"
-                fill="none"
-                fill-rule="evenodd"
-              >
-                <path
-                  class="one"
-                  d="M40.154,3.894 L43.976,0.139 C44.17,-0.051 44.482,-0.051 44.677,0.139 L65.691,20.784 C66.085,21.171 66.091,21.805 65.704,22.198 L44.677,42.860 C44.482,43.051 44.17,43.051 43.976,42.860 L40.154,39.106 C39.957,38.913 39.954,38.596 40.148,38.399 L56.993,21.856 C57.19,21.663 57.193,21.346 57,21.149 L40.154,4.608 C39.957,4.414 39.954,4.098 40.148,3.901 Z"
-                  fill="#0b0b0b"
-                ></path>
-                <path
-                  class="two"
-                  d="M20.154,3.894 L23.976,0.139 C24.17,-0.051 24.482,-0.051 24.677,0.139 L45.691,20.784 C46.085,21.171 46.091,21.805 45.704,22.198 L24.677,42.860 C24.482,43.051 24.17,43.051 23.976,42.860 L20.154,39.106 C19.957,38.913 19.954,38.596 20.148,38.399 L36.993,21.856 C37.19,21.663 37.193,21.346 37,21.149 L20.154,4.608 C19.957,4.414 19.954,4.098 20.148,3.901 Z"
-                  fill="#0b0b0b"
-                ></path>
-                <path
-                  class="three"
-                  d="M0.154,3.894 L3.976,0.139 C4.17,-0.051 4.482,-0.051 4.677,0.139 L25.691,20.784 C26.085,21.171 26.091,21.805 25.704,22.198 L4.677,42.860 C4.482,43.051 4.17,43.051 3.976,42.860 L0.154,39.106 C-0.042,38.913 -0.045,38.596 0.148,38.399 L16.993,21.856 C17.19,21.663 17.193,21.346 17,21.149 L0.154,4.608 C-0.042,4.414 -0.045,4.098 0.148,3.901 Z"
-                  fill="#0b0b0b"
-                ></path>
-              </g>
-            </svg>
-          </a>
-        </div>
-      </section>
+    <footer class="foot">
+      <p class="location" id="location"></p>
+      <p class="hint" id="hint">Tap the water to feed the koi</p>
+      <button class="sound" id="sound" type="button" aria-pressed="false">Sound off</button>
+    </footer>
+  </main>
 
-      <!-- Panel 4: tech stack narration -->
-      <section class="panel panel-stack">
-        <p class="caption">Tech Stack: React | Next.js | Node.js | Docker | AWS</p>
-      </section>
-    </main>
-
-    <!-- The mission menu, opened from the cta -->
-    <div id="myModal" class="modal">
-      <div class="modal-content">
-        <button type="button" class="close" aria-label="Close menu">&times;</button>
-
-        <a href="experience.html" class="arcade-play-btn">
-          <span class="btn-text">Missions</span>
-          <span class="btn-arrow">&gt;</span>
-        </a>
-
-        <a href="projects.html" class="arcade-play-btn">
-          <span class="btn-text">Sidequests</span>
-          <span class="btn-arrow">&gt;</span>
-        </a>
-
-        <a href="contact.html" class="arcade-play-btn">
-          <span class="btn-text">Bat Signal</span>
-          <span class="btn-arrow">&gt;</span>
-        </a>
-      </div>
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" inert>
+    <div class="panel-inner">
+      <button class="close" id="close" type="button">Close</button>
+      <h2 class="panel-title" id="panel-title"></h2>
+      <div class="panel-body" id="panel-body"></div>
     </div>
+  </aside>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+  <script src="content.js"></script>
+  <script src="pond.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>

@@ -1,0 +1,301 @@
+:root {
+  /* Palette taken from marinabudarina.github.io/koi */
+  --water: #9C0400;    /* flat lacquer red pond, no gradients or vignette */
+  --shade: 38, 20, 8;  /* warm brown-black, for shadows and dark chrome on the red */
+  --name: #FFFFFF;
+  --mist: #E9E6E6;
+  --quiet: #D7D4D4;
+  --pad: #4C7A47;
+  --pad-ink: #F1F6EA;
+  --koi: #9C0400;      /* the one accent, same lacquer red */
+  --koi-ink: #9C0400;  /* 8.6:1 on white */
+  --paper: #FFFFFF;
+  --ink: #202020;
+  --ink-soft: #6B6767;
+  --hairline: rgba(32, 32, 32, .1);
+
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", Georgia, serif;
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", system-ui, sans-serif;
+  --gutter: clamp(16px, 3vw, 40px);
+
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --fast: 160ms;
+  --slow: 480ms;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--water);
+  color: var(--mist);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--mist); outline-offset: 4px; border-radius: 4px; }
+.panel :focus-visible { outline-color: var(--ink); }
+
+/* The signature: a tancho crown, marking whatever is on or open */
+.dot::before,
+.sound[aria-pressed="true"]::before,
+.work-row[aria-expanded="true"] .work-title::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--koi);
+}
+
+/* ---------- Pond ---------- */
+.pond {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: manipulation;
+  background: var(--water);
+}
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.layer-shadow { filter: blur(7px); opacity: .9; }
+
+/* The name sits on the pond floor: fish and their shadows pass over it. */
+.title {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--gutter) + env(safe-area-inset-top));
+  max-width: 62vw;
+  pointer-events: none;
+  user-select: none;
+}
+.name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3.4rem, 11.5vw, 11rem);
+  line-height: .88;
+  letter-spacing: -0.02em;
+  color: var(--name);
+}
+.name span { display: block; }
+.name span + span { padding-left: .55em; }
+.role {
+  margin-top: 24px;
+  max-width: 30ch;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--mist);
+}
+
+/* ---------- Lily pads (navigation) ---------- */
+.pads { position: absolute; inset: 0; pointer-events: none; }
+.pad {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  pointer-events: auto;
+  border-radius: 50%;
+  transform: rotate(var(--r));
+  animation: drift var(--d) ease-in-out infinite;
+  animation-delay: var(--delay);
+  -webkit-tap-highlight-color: transparent;
+}
+.pad:focus-visible { outline-offset: 8px; border-radius: 50%; }
+.pad-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(10px 16px 10px rgba(var(--shade), .5));
+  transition: transform var(--fast) var(--ease);
+}
+.pad:hover .pad-art { transform: scale(.97); }
+.pad:active .pad-art { transform: scale(.94); }
+.pad-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: calc(var(--s) * .15);
+  color: var(--pad-ink);
+  transform: rotate(calc(var(--r) * -1));
+  pointer-events: none;
+}
+@keyframes drift {
+  0%, 100% { transform: rotate(var(--r)) translate(0, 0); }
+  50% { transform: rotate(calc(var(--r) + 4deg)) translate(3px, 5px); }
+}
+
+/* ---------- Footer ---------- */
+.foot {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--gutter) + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  pointer-events: none;
+}
+.location { color: var(--quiet); }
+.hint {
+  color: var(--mist);
+  opacity: .8;
+  transition: opacity var(--slow) var(--ease);
+}
+.hint.is-done { opacity: 0; }
+.sound {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(0, 0, 0, .3);
+  transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.sound:hover { border-color: rgba(255, 255, 255, .24); background-color: rgba(0, 0, 0, .42); }
+
+/* ---------- Panel ---------- */
+.scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(var(--shade), .45);
+  opacity: 0;
+  transition: opacity 400ms var(--ease);
+}
+.scrim.is-open { opacity: 1; }
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(600px, 100%);
+  background: var(--paper);
+  color: var(--ink);
+  transform: translateX(102%);
+  transition: transform var(--slow) var(--ease);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.panel.is-open { transform: translateX(0); box-shadow: -24px 0 48px rgba(var(--shade), .3); }
+.panel-inner {
+  padding: calc(clamp(24px, 5vw, 56px) + env(safe-area-inset-top)) clamp(20px, 5vw, 56px) 64px;
+}
+.close {
+  min-height: 44px;
+  padding: 0 16px;
+  margin-left: -16px;
+  border-radius: 10px;
+  color: var(--ink-soft);
+  transition: color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.close:hover { color: var(--ink); background: #E9E6E6; }
+.panel-title {
+  margin: 32px 0;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 6vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.panel-body p { max-width: 58ch; }
+.panel-body p + p { margin-top: 16px; }
+
+/* Work list */
+.works { list-style: none; border-top: 1px solid var(--hairline); }
+.work { border-bottom: 1px solid var(--hairline); }
+.work-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: baseline;
+  padding: 24px 0;
+  text-align: left;
+}
+.work-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  line-height: 1.2;
+  transition: color var(--fast) var(--ease);
+}
+.work-year { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.work-meta { grid-column: 1 / -1; color: var(--ink-soft); }
+.work-row:hover .work-title { color: var(--koi-ink); }
+.work-detail { padding: 0 0 24px; }
+.work-detail[hidden] { display: none; }
+.work-detail a, .contact-links a {
+  display: inline-block;
+  margin-top: 16px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--koi);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .3em;
+  transition: color var(--fast) var(--ease);
+}
+.work-detail a:hover, .contact-links a:hover { color: var(--koi-ink); }
+
+/* About */
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 12px 32px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+}
+.facts dt { color: var(--ink-soft); }
+
+/* Contact */
+.email {
+  display: inline-block;
+  margin: 24px 0 32px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 4.4vw, 2.4rem);
+  line-height: 1.15;
+  word-break: break-word;
+  text-decoration: underline;
+  text-decoration-color: var(--koi);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+  transition: color var(--fast) var(--ease);
+}
+.email:hover { color: var(--koi-ink); }
+.contact-links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 32px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  .title { max-width: none; right: var(--gutter); }
+  .name span + span { padding-left: .35em; }
+  .role { margin-top: 16px; }
+  .foot { flex-wrap: wrap; }
+  .hint { order: -1; width: 100%; }
+  .location { display: none; }
+  .sound { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pad { animation: none; }
+  .panel, .scrim, .pad-art, .hint { transition-duration: .01s; }
+}
+
+/* On the red pond the crown dot is cream; inside the paper panel it stays red */
+.sound[aria-pressed="true"]::before { background: var(--mist); }
