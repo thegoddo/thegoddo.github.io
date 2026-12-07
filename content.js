@@ -1,9 +1,9 @@
 // All portfolio content lives here. Taken from thegoddo.me.
 window.PORTFOLIO = {
   name: { first: "Biswajit", last: "Shaw" },
-  role: "Full-stack developer building with React, Next.js, Node.js, Docker and AWS",
+  role: "Software engineer building AI products with LLMs, RAG, agents and MCP",
   // Quiet line in the bottom-left corner (hidden on phones)
-  location: "React · Next.js · Node.js · Docker · AWS",
+  location: "Python · TypeScript · LangGraph · Next.js · AWS",
 
   // Painted koi images. While this list is empty, the koi are drawn in code instead.
   // Each image: PNG, transparent background, fish perfectly straight, head pointing RIGHT,
@@ -18,21 +18,46 @@ window.PORTFOLIO = {
 
   about: {
     paragraphs: [
-      "I'm a software engineering intern at Figital Labs, building features for AI Guru, which serves 300K+ users, and internal HRMS products. I also researched alternative AI models and helped change model selection, cutting AI costs by about 56–64%.",
-      "On the side I contribute to React DevTools at Meta, where I proposed a shared Canvas rendering engine for the Highlighter and TraceUpdates. Before that I built a mentor–student scheduling workflow at Digiidunia / Digipath, on a mentorship platform used by 2,000+ students and mentors."
+      "I'm a software engineer on AI products at Figital Labs. I benchmarked alternative AI models for AI Guru (100K+ users) and helped change model selection, cutting AI costs by about 60%. I also built an MCP server that lets coding agents read and update tasks in our HRMS, and a WebRTC link for real-time AI voice sessions that survives network drops.",
+      "Outside work I build AI systems, like an incident investigator that has to cite real log lines, and contribute to open source: React DevTools, CS50's check50 and Yarn Berry. Before Figital I built REST APIs at Digidunia that generate media profile pages from YouTube and Google Maps data."
     ],
     facts: [
-      { label: "Now", value: "Software Engineering Intern, Figital Labs, Aug 2026 – present" },
-      { label: "Open source", value: "React DevTools (Meta), PR #36897, Apr 2026 – present" },
-      { label: "Before", value: "Software Engineering Intern, Digiidunia / Digipath, Jun – Dec 2025" },
+      { label: "Now", value: "Software Engineer (AI Products), Figital Labs, Jun 2026 – present" },
+      { label: "Open source", value: "React DevTools (Meta), PR #36897, shared Canvas rendering engine" },
+      { label: "", value: "CS50 check50 and Yarn Berry, open PRs, May – Jun 2026" },
+      { label: "Before", value: "Software Engineering Intern, Digidunia, Jun – Dec 2025" },
       { label: "", value: "Data Annotator, RMSI, Feb – May 2024" },
-      { label: "Education", value: "MCA, LNCT Bhopal, 2024 – 2026" },
+      { label: "Education", value: "MCA, LNCT Bhopal, 2024 – 2026, CGPA 8.1" },
       { label: "", value: "BCA, BRABU Muzaffarpur, 2020 – 2023" }
     ]
   },
 
   // From github.com/thegoddo. Year = when the repo was created.
   works: [
+    {
+      title: "AI Incident Investigator",
+      year: "2026",
+      type: "Python, LangGraph, FastAPI, Kafka, PostgreSQL, Next.js",
+      summary: "Finds the root cause in your logs",
+      details: "Upload or stream logs; it spots a misbehaving service, groups related anomalies into one incident, and a LangGraph agent works out the root cause, citing real log lines as evidence. Replacing Isolation Forest with Mahalanobis distance caught 80% of subtle fault windows instead of 3%, at a 0.1% false-alarm rate.",
+      link: "https://github.com/thegoddo/ai_incident_investigator"
+    },
+    {
+      title: "AI Code Intelligence",
+      year: "2026",
+      type: "Python, FastAPI, Gemini, pgvector, Tree-sitter",
+      summary: "Asks, bug-hunts and reviews PRs on a GitHub repo",
+      details: "A RAG API that splits a repo by function with Tree-sitter, answers questions with sources, and lets Gemini look up more code through tool calls. For bugs and pull request reviews, a second LLM call tries to disprove each bug; it found 7 of 7 planted bugs with no false alarms.",
+      link: "https://github.com/thegoddo/ai_code_intelligense"
+    },
+    {
+      title: "AI Workflow Agent",
+      year: "2026",
+      type: "Python, LangChain, MCP, Groq",
+      summary: "One agent across Gmail, to-dos and the web",
+      details: "A LangChain agent running Llama 3.1 on Groq that routes requests across MCP servers for Gmail, a custom SQLite to-do server and live web search, with CLI and GUI frontends.",
+      link: "https://github.com/thegoddo/Taskthon2"
+    },
     {
       title: "Dispatch Load Balancer",
       year: "2026",
