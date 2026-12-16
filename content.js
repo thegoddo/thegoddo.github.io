@@ -19,7 +19,7 @@ window.PORTFOLIO = {
   about: {
     paragraphs: [
       "I'm a software engineer on AI products at Figital Labs. I benchmarked alternative AI models for AI Guru (100K+ users) and helped change model selection, cutting AI costs by about 60%. I also built an MCP server that lets coding agents read and update tasks in our HRMS, and a WebRTC link for real-time AI voice sessions that survives network drops.",
-      "Outside work I build AI systems, like an incident investigator that has to cite real log lines, and contribute to open source: React DevTools, CS50's check50 and Yarn Berry. Before Figital I built REST APIs at Digidunia that generate media profile pages from YouTube and Google Maps data."
+      "Outside work I build AI systems, like an incident investigator that has to cite real log lines, train small models from scratch in PyTorch and publish them on Hugging Face, and contribute to open source: React DevTools, CS50's check50 and Yarn Berry. Before Figital I built REST APIs at Digidunia that generate media profile pages from YouTube and Google Maps data."
     ],
     facts: [
       { label: "Now", value: "Software Engineer (AI Products), Figital Labs, Jun 2026 – present" },
@@ -34,6 +34,22 @@ window.PORTFOLIO = {
 
   // From github.com/thegoddo. Year = when the repo was created.
   works: [
+    {
+      title: "Shakespeare GPT",
+      year: "2026",
+      type: "PyTorch, TypeScript, Next.js, Web Workers, Neon Postgres",
+      summary: "A GPT I built, trained and serve in the browser",
+      details: "An 816K-parameter character-level GPT written from scratch in PyTorch and trained on Tiny Shakespeare (validation loss 1.657 nats/char). I ported the model to TypeScript so it runs in the visitor's browser in a Web Worker, with no GPU or Python server, behind a Next.js chat app that keeps history in Neon Postgres. The weights are on Hugging Face.",
+      link: "https://github.com/thegoddo/shakespeare-gpt"
+    },
+    {
+      title: "DocuTrace",
+      year: "2026",
+      type: "Python, FastAPI, SQLAlchemy, PostgreSQL, JWT, Docker",
+      summary: "Answers payment terms with the exact source lines",
+      details: "A service that answers \"What are the payment terms?\" for a supplier from a document feed that sends duplicates, arrives out of order and withdraws documents. Stale revisions never overwrite newer ones, Finance-only evidence stays hidden from Operations, tenants never see each other's data, and disagreeing documents return conflicting evidence instead of a guess. Deployed on Render with Neon Postgres.",
+      link: "https://github.com/thegoddo/DocuTrace"
+    },
     {
       title: "AI Incident Investigator",
       year: "2026",
@@ -153,6 +169,7 @@ window.PORTFOLIO = {
     email: "biswajitshaw220@gmail.com",
     links: [
       { label: "GitHub", url: "https://github.com/thegoddo" },
+      { label: "Hugging Face", url: "https://huggingface.co/thegoddo" },
       { label: "LinkedIn", url: "https://linkedin.com/in/thegoddo" },
       { label: "Resume", url: "https://drive.google.com/file/d/1x3zNMdIEmogcnZmKHmSLpkJfltGgu15m/view?usp=sharing" }
     ]
