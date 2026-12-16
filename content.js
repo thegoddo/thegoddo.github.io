@@ -19,12 +19,14 @@ window.PORTFOLIO = {
   about: {
     paragraphs: [
       "I'm a software engineer on AI products at Figital Labs. I benchmarked alternative AI models for AI Guru (100K+ users) and helped change model selection, cutting AI costs by about 60%. I also built an MCP server that lets coding agents read and update tasks in our HRMS, and a WebRTC link for real-time AI voice sessions that survives network drops.",
-      "Outside work I build AI systems, like an incident investigator that has to cite real log lines, train small models from scratch in PyTorch and publish them on Hugging Face, and contribute to open source: React DevTools, CS50's check50 and Yarn Berry. Before Figital I built REST APIs at Digidunia that generate media profile pages from YouTube and Google Maps data."
+      "Outside work I build AI systems, like an incident investigator that has to cite real log lines, train small models from scratch in PyTorch and publish them on Hugging Face, and contribute to open source: I have a merged fix in the React Compiler, and open PRs to React DevTools and CS50's check50. Before Figital I built REST APIs at Digidunia that generate media profile pages from YouTube and Google Maps data."
     ],
     facts: [
       { label: "Now", value: "Software Engineer (AI Products), Figital Labs, Jun 2026 – present" },
-      { label: "Open source", value: "React DevTools (Meta), PR #36897, shared Canvas rendering engine" },
-      { label: "", value: "CS50 check50 and Yarn Berry, open PRs, May – Jun 2026" },
+      { label: "Open source", value: "React Compiler (Meta), PR #38549 merged, Dec 2026, fixes a crash when a file shadows Symbol" },
+      { label: "", value: "React Compiler, PR #38714 (open), the same fix for TypeScript and Flow enums" },
+      { label: "", value: "React DevTools, PR #36897 (open), shared Canvas rendering engine" },
+      { label: "", value: "CS50 check50, PR #398 (open), time and memory tracking, Jun 2026" },
       { label: "Before", value: "Software Engineering Intern, Digidunia, Jun – Dec 2025" },
       { label: "", value: "Data Annotator, RMSI, Feb – May 2024" },
       { label: "Education", value: "MCA, LNCT Bhopal, 2024 – 2026, CGPA 8.1" },
