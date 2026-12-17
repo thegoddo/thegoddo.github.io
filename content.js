@@ -10,10 +10,11 @@ window.PORTFOLIO = {
   // cropped tight from tail tip to nose, body centerline at the vertical middle (about 2:1).
   // To add a fish: save Gemini's green-background image, then run
   //   py tools/make_sprite.py images/source/<file>.png images/koi-N.png   (add --flip if the head points left)
+  // Then save it as WebP (quality 88, about 6x smaller), list that here, and preload it in index.html.
   koi: [
-    { src: "images/koi-1.png" },        // kohaku (top-down)
-    { src: "images/koi-2-ogon.png" },   // gold with red crown (side view)
-    { src: "images/koi-3-showa.png" },  // showa (side view)
+    { src: "images/koi-1.webp" },        // kohaku (top-down)
+    { src: "images/koi-2-ogon.webp" },   // gold with red crown (side view)
+    { src: "images/koi-3-showa.webp" },  // showa (side view)
   ],
 
   about: {

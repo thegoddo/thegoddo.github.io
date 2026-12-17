@@ -70,7 +70,7 @@
       wander: { x, y }, wanderT: 0,
       variety, patches: variety.patches(),
       sprite, mesh: sprite ? new Float32Array((COLS + 1) * (ROWS + 1) * 2) : null,
-      look: null, mirror: false, girth: 1,
+      look: null, mirror: false, girth: 1, age: 0,
     };
   }
 
@@ -78,6 +78,7 @@
   // Sprite rules: head pointing right, tail on the left, transparent background,
   // body centerline at the vertical middle, cropped tight from tail tip to nose.
   const COLS = 48, ROWS = 16;
+  const FADE_IN = 0.5; // seconds for a painted fish to appear once its image is ready
   const smooth = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
 
   function meshPositions(f) {
@@ -106,9 +107,9 @@ void main(){ vec2 p = (aPos + uOffset) / uRes * 2.0 - 1.0; gl_Position = vec4(p.
   // keeping their light and shade; everything else (white body, fins) is multiplied by uTint.
   const FS = `precision mediump float;
 uniform sampler2D uTex; uniform float uShadow; uniform vec4 uColor; varying vec2 vUv;
-uniform vec3 uPatch; uniform float uPatchMix; uniform vec3 uTint;
+uniform vec3 uPatch; uniform float uPatchMix; uniform vec3 uTint; uniform float uFade;
 void main(){ vec4 t = texture2D(uTex, vUv);
-  if (uShadow > 0.5) { float a = t.a * uColor.a; gl_FragColor = vec4(uColor.rgb * a, a); return; }
+  if (uShadow > 0.5) { float a = t.a * uColor.a * uFade; gl_FragColor = vec4(uColor.rgb * a, a); return; }
   if (t.a < 0.001) { gl_FragColor = t; return; }
   vec3 c = t.rgb / t.a;
   float mx = max(c.r, max(c.g, c.b)), mn = min(c.r, min(c.g, c.b));
@@ -117,7 +118,7 @@ void main(){ vec4 t = texture2D(uTex, vUv);
   vec3 recolor = uPatch * clamp(mx / 0.92, 0.45, 1.15);
   c = mix(c, recolor, patchMask * uPatchMix);
   c *= mix(uTint, vec3(1.0), patchMask * uPatchMix);
-  gl_FragColor = vec4(clamp(c, 0.0, 1.0) * t.a, t.a); }`;
+  gl_FragColor = vec4(clamp(c, 0.0, 1.0) * t.a, t.a) * uFade; }`;
 
   // Looks applied when one painted image is reused for several fish.
   const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
@@ -133,6 +134,7 @@ void main(){ vec4 t = texture2D(uTex, vUv);
     const opts = { alpha: true, premultipliedAlpha: true, antialias: true };
     const gl = canvas.getContext("webgl2", opts) || canvas.getContext("webgl", opts);
     if (!gl) return null;
+    gl.getError(); // after a lost context, the first call only reports that old loss
     const sh = (type, src) => {
       const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
       if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
@@ -153,7 +155,7 @@ void main(){ vec4 t = texture2D(uTex, vUv);
       uShadow: gl.getUniformLocation(prog, "uShadow"), uColor: gl.getUniformLocation(prog, "uColor"),
       uTex: gl.getUniformLocation(prog, "uTex"),
       uPatch: gl.getUniformLocation(prog, "uPatch"), uPatchMix: gl.getUniformLocation(prog, "uPatchMix"),
-      uTint: gl.getUniformLocation(prog, "uTint"),
+      uTint: gl.getUniformLocation(prog, "uTint"), uFade: gl.getUniformLocation(prog, "uFade"),
     };
     const uv = new Float32Array((COLS + 1) * (ROWS + 1) * 2), idx = [];
     for (let r = 0; r <= ROWS; r++) for (let c = 0; c <= COLS; c++) {
@@ -174,7 +176,8 @@ void main(){ vec4 t = texture2D(uTex, vUv);
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
 
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    const textures = sprites.map((s) => {
+    const textures = []; // by sprite index
+    const addSprite = (s) => {
       const t = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, t);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, s.canvas);
@@ -183,11 +186,13 @@ void main(){ vec4 t = texture2D(uTex, vUv);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      return t;
-    });
+      textures[s.index] = t;
+    };
+    sprites.forEach(addSprite);
     if (gl.getError() !== gl.NO_ERROR) return null;
 
     return {
+      addSprite,
       begin(W, H) {
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clearColor(0, 0, 0, 0);
@@ -204,6 +209,7 @@ void main(){ vec4 t = texture2D(uTex, vUv);
         gl.uniform3fv(L.uPatch, look.patch || [0, 0, 0]);
         gl.uniform1f(L.uPatchMix, look.patch ? 1 : 0);
         gl.uniform3fv(L.uTint, look.tint);
+        gl.uniform1f(L.uFade, clamp(f.age / FADE_IN, 0, 1));
         gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
         gl.bufferData(gl.ARRAY_BUFFER, f.mesh, gl.DYNAMIC_DRAW);
         gl.vertexAttribPointer(L.aPos, 2, gl.FLOAT, false, 0, 0);
@@ -213,8 +219,9 @@ void main(){ vec4 t = texture2D(uTex, vUv);
   }
 
   // Load sprite images and copy each into a power-of-two canvas so mipmaps work everywhere.
+  // Returns one promise per image (null if it fails), so a slow image doesn't hold back the others.
   function loadSprites(list) {
-    return Promise.all(list.map((item, index) => new Promise((resolve) => {
+    return list.map((item, index) => new Promise((resolve) => {
       const img = new Image();
       img.onload = () => {
         const w = img.naturalWidth >= 1500 ? 2048 : 1024;
@@ -225,7 +232,7 @@ void main(){ vec4 t = texture2D(uTex, vUv);
       };
       img.onerror = () => { console.warn("Koi sprite failed to load:", item.src); resolve(null); };
       img.src = item.src;
-    }))).then((r) => r.filter(Boolean).map((s, i) => ({ ...s, index: i })));
+    }));
   }
 
   function widthAt(f, t) {
@@ -500,7 +507,10 @@ void main(){ vec4 t = texture2D(uTex, vUv);
   // Canvas stack, bottom to top: shadows (CSS-blurred), fish, surface (pellets + ripples).
   // With sprites + WebGL the fish and shadows are painted textures; otherwise fish are drawn in 2D.
   async function create({ fishCanvas, shadowCanvas, surfaceCanvas, sprites = [], onEat }) {
-    let painted = sprites.length ? await loadSprites(sprites) : [];
+    // At most 5 painted fish. Start with the first image that arrives; the rest join as they load.
+    const loading = loadSprites(sprites.slice(0, 5));
+    const first = await Promise.any(loading.map((p) => p.then((s) => s || Promise.reject()))).catch(() => null);
+    let painted = first ? [first] : [];
     let glShadow = null, glFish = null;
     if (painted.length) {
       try {
@@ -523,26 +533,22 @@ void main(){ vec4 t = texture2D(uTex, vUv);
     const fishLen = () => useGL
       ? clamp(Math.min(W * (W < 640 ? 0.8 : 0.38), H * 0.55), 190, 430)
       : clamp(Math.min(W * (W < 640 ? 0.62 : 0.3), H * 0.42), 150, 330);
-    // One fish per painted image (no recolored copies), at most 5; three when drawn in code.
-    const fishCount = () => (useGL ? Math.min(painted.length, 5) : 3);
+    // Clearly different sizes and builds: one big fish, a few mid, one small.
+    const SIZES = [1, 0.74, 0.86, 0.6, 0.68];
+    const GIRTHS = [1, 0.88, 1.1, 0.94, 1.04];
 
+    function addFish(i, sprite) {
+      const f = makeFish(W, H, fishLen() * SIZES[i], VARIETIES[i % VARIETIES.length], sprite);
+      if (sprite) f.girth = GIRTHS[i];
+      school.push(f);
+      return f;
+    }
+
+    // One fish per painted image; three when drawn in code.
     function populate() {
-      const len = fishLen();
-      // clearly different sizes and builds: one big fish, a few mid, one small
-      const sizes = [1, 0.74, 0.86, 0.6, 0.68];
-      const girths = [1, 0.88, 1.1, 0.94, 1.04];
       school = [];
-      for (let i = 0; i < fishCount(); i++) {
-        const sprite = useGL ? painted[i % painted.length] : null;
-        const f = makeFish(W, H, len * sizes[i], VARIETIES[i % VARIETIES.length], sprite);
-        if (sprite) {
-          const copy = Math.floor(i / painted.length); // 0 = first use of this image
-          f.look = LOOKS[copy % LOOKS.length];
-          f.mirror = copy % 2 === 1;
-          f.girth = girths[i];
-        }
-        school.push(f);
-      }
+      if (useGL) for (const s of painted) addFish(s.index, s);
+      else for (let i = 0; i < 3; i++) addFish(i, null);
       // settle the spines before the first frame
       for (let k = 0; k < 30; k++) for (const f of school) update(f, 1 / 60, W, H, school, [], false);
     }
@@ -572,6 +578,7 @@ void main(){ vec4 t = texture2D(uTex, vUv);
       const slow = reduce.matches;
 
       for (const f of school) {
+        f.age += dt;
         const eaten = update(f, dt, W, H, school, food, slow);
         if (eaten) { ripple(eaten.x, eaten.y, 0.45); onEat && onEat(); }
       }
@@ -585,10 +592,14 @@ void main(){ vec4 t = texture2D(uTex, vUv);
 
       if (useGL) {
         for (const f of school) meshPositions(f);
-        glShadow.begin(W, H);
-        for (const f of school) glShadow.draw(f, f.len * 0.05, f.len * 0.08, true);
-        glFish.begin(W, H);
-        for (const f of order) glFish.draw(f, 0, 0, false);
+        if (glShadow) {
+          glShadow.begin(W, H);
+          for (const f of school) glShadow.draw(f, f.len * 0.05, f.len * 0.08, true);
+        }
+        if (glFish) {
+          glFish.begin(W, H);
+          for (const f of order) glFish.draw(f, 0, 0, false);
+        }
       } else if (sctx) {
         // shadows on the pond floor
         sctx.clearRect(0, 0, W, H);
@@ -631,6 +642,28 @@ void main(){ vec4 t = texture2D(uTex, vUv);
 
     resize();
     window.addEventListener("resize", resize);
+
+    if (useGL) {
+      for (const p of loading) p.then((s) => {
+        if (!s || s === first) return;
+        painted.push(s);
+        if (glShadow) glShadow.addSprite(s);
+        if (glFish) glFish.addSprite(s);
+        const f = addFish(s.index, s);
+        for (let k = 0; k < 30; k++) update(f, 1 / 60, W, H, school, [], false); // settle its spine
+      });
+
+      // The browser can drop a WebGL context (sleep, driver reset, low memory), and everything
+      // uploaded to it. Stop drawing until it comes back, then upload it all again.
+      const recover = (canvas, set) => {
+        canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); set(null); });
+        canvas.addEventListener("webglcontextrestored", () => {
+          try { set(createGL(canvas, painted)); } catch (err) { console.warn("Koi could not be restored:", err); }
+        });
+      };
+      recover(shadowCanvas, (g) => { glShadow = g; });
+      recover(fishCanvas, (g) => { glFish = g; });
+    }
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) cancelAnimationFrame(raf);
       else { last = performance.now(); raf = requestAnimationFrame(frame); }

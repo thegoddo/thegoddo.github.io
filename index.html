@@ -42,10 +42,17 @@
   }
   </script>
 
+  <!-- Fetch the koi right away instead of after the scripts. Keep in step with koi in content.js -->
+  <link rel="preload" as="image" type="image/webp" href="images/koi-1.webp">
+  <link rel="preload" as="image" type="image/webp" href="images/koi-2-ogon.webp">
+  <link rel="preload" as="image" type="image/webp" href="images/koi-3-showa.webp">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-17c">
+  <!-- media="print" until loaded, so slow fonts can't hold up the scripts and the koi -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Zen+Kaku+Gothic+New:wght@400;500&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="styles.css?v=2026-12-17d">
 </head>
 <body>
   <main class="pond" id="pond">
@@ -77,8 +84,8 @@
   </aside>
 
   <!-- After each update, change ?v= here and on styles.css in the head, so browsers fetch the new files -->
-  <script src="content.js?v=2026-12-17c"></script>
-  <script src="pond.js?v=2026-12-17c"></script>
-  <script src="app.js?v=2026-12-17c"></script>
+  <script src="content.js?v=2026-12-17d"></script>
+  <script src="pond.js?v=2026-12-17d"></script>
+  <script src="app.js?v=2026-12-17d"></script>
 </body>
 </html>
