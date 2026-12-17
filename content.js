@@ -37,6 +37,14 @@ window.PORTFOLIO = {
   // From github.com/thegoddo. Year = when the repo was created.
   works: [
     {
+      title: "Conversella",
+      year: "2026",
+      type: "TypeScript, Next.js, Gemini Live, Web Audio, PixiJS, Live2D",
+      summary: "Speaking practice with a character who talks back",
+      details: "Practice English, job interviews and US pronunciation out loud with a Live2D character who answers and lip-syncs in real time. There is no backend: the browser streams audio straight to Gemini Live over a WebSocket. After 10 minutes you get a written report, and code drops any mistake whose quote isn't in the transcript or the coach's notes. Live at conversella.thegoddo.workers.dev.",
+      link: "https://github.com/thegoddo/Conversella"
+    },
+    {
       title: "Shakespeare GPT",
       year: "2026",
       type: "PyTorch, TypeScript, Next.js, Web Workers, Neon Postgres",
